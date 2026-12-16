@@ -4,6 +4,9 @@ Desain 3D parametrik berbasis **OpenSCAD** untuk mesin pon manual (*manual die c
 
 Cocok digunakan untuk pemotongan (*die cutting*) material seperti kulit, kain, kertas/karton kemasan (*inner box* & *die-line*), stiker, busa, karet silikon, hingga gasket dengan pisau pon (*steel rule die*).
 
+> **Panduan Fabrikasi & Daftar Belanja Tukang (Siap Cetak A4, 7 Halaman):**
+> Lihat [**`Panduan_Fabrikasi_dan_Daftar_Belanja_Mesin_Pon_50x40cm.pdf`**](Panduan_Fabrikasi_dan_Daftar_Belanja_Mesin_Pon_50x40cm.pdf) untuk ilustrasi multi-sudut latar putih, *exploded view* berlabel, gambar kerja 2D berdimensi (`mm`), skema bubut poros cam eksentrik, serta daftar belanja toko besi, toko bearing, toko baut, dan *job order* bengkel bubut/las.
+
 ---
 
 ## Preview Desain 3D
@@ -29,10 +32,10 @@ Semua dimensi di dalam file `mesin_pon_die_cut.scad` menggunakan satuan **milime
 | **Plat Penahan Atas** (*Top Reaction Beam*) | `500 × 100 × 28 mm` | Balok pendek (`10 cm`) & ekstra tebal (`28 mm`) untuk menahan gaya lentur saat tekan |
 | **4 Tiang Ulir Vertikal** (*Tie-Rods*) | `M20 (Ø20 mm)` | 2 pasang di sisi kiri & kanan (`X = ±226 mm, Y = ±28 mm`), bebas benturan dengan platen |
 | **2 Poros Guide & Pegas Balik** | `Ø25 mm` / `OD 40 mm` | Berada di `X = ±85 mm`, dilengkapi rumah linear bearing berflensa & bushing |
-| **2 Rod-End Bearing** (*Heim Joint*) | `M20`, bore `Ø24 mm` | Penumpu poros pivot konsentris di `X = ±135 mm` |
-| **2 Bearing Cam Eksentrik** | `OD 88 mm × 24 mm` | Eksentrisitas `11.5 mm`, total langkah tekan (*stroke*) **14.48 mm** |
-| **Tuas Penekan** (*Lever Handle*) | `Ø24 mm × 460 mm` | Baja chrome + grip karet bergaris `140 mm`, ayunan `+75°` hingga `-30°` |
-| **Celah Kerja** (*Work Gap*) | `45.0 mm` (terbuka) | Menyusut ke `30.5 mm` saat langkah penuh (`stroke = 14.48 mm`) |
+| **2 Rod-End Bearing** (*Heim Joint*) | `POS20` (`M20×1.5`, bore `Ø20 mm`) | Penumpu poros pivot konsentris di `X = ±135 mm` |
+| **2 Bearing Cam Eksentrik** | `6209-2RS` (`OD 85 × ID 45 × 19 mm`) | Eksentrisitas `9.5 mm`, total langkah tekan (*stroke*) **14.25 mm** |
+| **Tuas Penekan** (*Lever Handle*) | `Ø24 mm × 440 mm` | Baja chrome + grip karet bergaris `140 mm`, ayunan `+85°` hingga `-35°` |
+| **Celah Kerja** (*Work Gap*) | `45.0 mm` (terbuka) | Menyusut ke `30.8 mm` saat langkah penuh (`stroke = 14.25 mm`) |
 | **Estimasi Bobot Total** | **~73.8 kg** | Dihitung dari massa baja (`7.85 g/cm³`) + komponen poros & bearing |
 
 ### Verifikasi Clearance Tiang (Anti-Tabrakan)
@@ -51,11 +54,11 @@ Semua dimensi di dalam file `mesin_pon_die_cut.scad` menggunakan satuan **milime
 | 3 | Plat Penahan Atas | 1 | Plat baja S45C `500 × 100 × 28 mm` |
 | 4 | Batang Ulir / Tie-Rod | 4 | As ulir penuh `M20 × ~285 mm` grade 8.8 + mur & washer M20 (16 set) + tutup karet |
 | 5 | Kaki Karet + Rumah Baja | 4 | Diameter `54 mm`, tinggi `32 mm` + baut socket M10 |
-| 6 | Poros Guide Chrome | 2 | Hardened chrome shaft `Ø25 mm` + 2 rumah linear bearing berflensa `Ø56 mm` |
-| 7 | Pegas Tekan Balik | 2 | `OD 40 mm`, kawat `4.5 mm`, panjang bebas `68 mm` |
-| 8 | Rod-End Bearing (Heim Joint) | 2 | Male `M20`, inner bore `Ø24 mm` |
-| 9 | Bearing Cam Eksentrik | 2 | Heavy-duty radial bearing `OD 88 mm × W 24 mm` + hub eksentrik `e = 11.5 mm` |
-| 10 | Poros Pivot, Drum & Tuas | 1 set | As pivot `Ø24 mm`, drum cam `Ø46 mm`, tuas `Ø24 × 460 mm` + grip karet |
+| 6 | Poros Guide Chrome | 2 | Hardened chrome shaft `Ø25 × 200 mm` + 2× `LMF25UU` + 2× `LM25UU` / bronze |
+| 7 | Pegas Tekan Balik | 2 | `OD 40 mm` (ID ≥ 28 mm), kawat `4.5 mm`, panjang bebas `68–70 mm` |
+| 8 | Rod-End Bearing (Heim Joint) | 2 | `POS20` (Male `M20×1.5`, inner bore `Ø20 mm`) |
+| 9 | Bearing Cam Eksentrik | 2 | `6209-2RS` (`ID 45 × OD 85 × 19 mm`) + jurnal eksentrik `e = 9.5 mm` |
+| 10 | Poros Pivot, Drum & Tuas | 1 set | As pivot `Ø20 mm`, drum cam `Ø46 mm`, tuas `Ø24 × 440 mm` + grip karet |
 
 ---
 

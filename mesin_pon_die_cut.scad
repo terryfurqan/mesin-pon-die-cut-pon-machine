@@ -67,12 +67,17 @@ cam_x = 85;
 // Jarak X pusat 2 rod-end bearing (heim joint)
 rod_end_x = 135;
 
-// Diameter luar outer race bearing cam besar
-cam_od = 88;
-// Lebar bearing cam
-cam_w = 24;
-// Eksentrisitas cam (setengah total langkah tekan ~ 14.5 mm)
-cam_ecc = 11.5;
+// Diameter luar outer race bearing cam besar (6209-2RS: OD 85 mm)
+cam_od = 85;
+// Diameter dalam (bore) bearing cam besar (6209-2RS: ID 45 mm)
+cam_id = 45;
+// Lebar bearing cam (6209-2RS: B 19 mm)
+cam_w = 19;
+// Eksentrisitas cam (phi_open 120 deg -> langkah tekan 14.25 mm)
+cam_ecc = 9.5;
+
+// Diameter poros pivot utama (POS20: bore 20 mm)
+pivot_shaft_d = 20;
 
 // Diameter poros guide chrome
 guide_shaft_d = 25;
@@ -84,11 +89,11 @@ spring_wire_d = 4.5;
 spring_open_h = 68;
 
 // Sudut tuas saat posisi terbuka (derajat dari -Y horizontal ke atas)
-handle_angle_open = 75;
+handle_angle_open = 85;
 // Sudut tuas saat posisi menekan penuh / BDC (derajat)
-handle_angle_closed = -30;
+handle_angle_closed = -35;
 // Panjang total lengan tuas dari pusat pivot
-handle_len = 460;
+handle_len = 440;
 // Diameter batang tuas chrome
 handle_d = 24;
 // Panjang grip karet bergaris
@@ -610,10 +615,10 @@ module return_springs_and_saddles() {
     }
 }
 
-module rod_end_bearing(pivot_h_from_beam_top, bore_d = 24) {
-    // Rod-End Bearing (Heim Joint) dengan batang ulir M20, mur atas/bawah, dan mata bearing
-    eye_od = 52;
-    eye_w = 24;
+module rod_end_bearing(pivot_h_from_beam_top, bore_d = 20) {
+    // Rod-End Bearing POS20 (batang ulir M20x1.5, mur atas/bawah, mata bearing bore 20 mm)
+    eye_od = 50;
+    eye_w = 22;
     shank_d = 20;
     shank_bot = -top_t - washer_m20_t - nut_m20_h - 6;
     shank_top = pivot_h_from_beam_top - eye_od / 2 + 6;
@@ -671,8 +676,8 @@ module rod_end_bearing(pivot_h_from_beam_top, bore_d = 24) {
     }
 }
 
-module cam_bearing(od = 88, id = 46, width = 24) {
-    // Ball bearing besar untuk eksentrik cam (outer race + bola + inner race)
+module cam_bearing(od = 85, id = 45, width = 19) {
+    // Ball bearing 6209-2RS untuk eksentrik cam (outer race + bola + inner race)
     r_ball_pitch = (od + id) / 4;
     ball_d = (od - id) * 0.34;
     race_h = width;
@@ -708,9 +713,8 @@ module cam_bearing(od = 88, id = 46, width = 24) {
 module cam_and_handle_assembly() {
     // Pusat pivot konsentris berada di (0, 0, z_pivot + exp_z * 1.7)
     z_piv_curr = z_pivot + exp_z * 1.7;
-    pivot_shaft_d = 24;
 
-    // 2 Rod-End Bearing di X = ±135
+    // 2 Rod-End Bearing POS20 di X = ±135
     for (sx = [-1, 1]) {
         translate([sx * rod_end_x, 0, z_top_beam_top + exp_z * 1.4])
             rod_end_bearing(z_piv_curr - (z_top_beam_top + exp_z * 1.4), pivot_shaft_d);
@@ -737,24 +741,24 @@ module cam_and_handle_assembly() {
             rotate([0, 90, 0])
                 cylinder(d = 46, h = cam_x * 2 - cam_w + 4, center = true);
 
-            // Spacer antara cam bearing dan rod-end bearing (konzentris)
+            // Spacer antara cam bearing dan rod-end bearing (konsentris)
             for (sx = [-1, 1]) {
                 translate([sx * ((cam_x + rod_end_x) / 2), 0, 0])
                 color(col_steel)
                 rotate([0, 90, 0])
-                    cylinder(d = 32, h = (rod_end_x - cam_x) - cam_w - 2, center = true);
+                    cylinder(d = 30, h = (rod_end_x - cam_x) - cam_w - 2, center = true);
             }
 
-            // 2 Eksentrik Hub + Bearing Cam Besar (pusat outer bearing di [±cam_x, 0, -cam_ecc] saat BDC)
+            // 2 Eksentrik Hub + Bearing Cam 6209-2RS (pusat outer bearing di [±cam_x, 0, -cam_ecc] saat BDC)
             for (sx = [-1, 1]) {
                 translate([sx * cam_x, 0, -cam_ecc]) {
-                    // Hub eksentrik yang menjembatani poros pivot [0,0,+cam_ecc] dengan inner race
+                    // Hub eksentrik yang menjembatani poros pivot dengan inner race ID 45 mm
                     color(col_steel)
                     rotate([0, 90, 0])
-                        cylinder(d = 46, h = cam_w + 4, center = true);
+                        cylinder(d = cam_id, h = cam_w + 4, center = true);
 
-                    // Bearing Cam Besar (OD 88 mm)
-                    cam_bearing(cam_od, 46, cam_w);
+                    // Bearing Cam Standar 6209-2RS (85 x 45 x 19 mm)
+                    cam_bearing(cam_od, cam_id, cam_w);
                 }
             }
 

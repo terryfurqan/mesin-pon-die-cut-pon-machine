@@ -8,3 +8,5 @@
 *~
 .DS_Store
 Thumbs.db
+workshop_guide.html
+renders/pdf_assets/*_raw.png
