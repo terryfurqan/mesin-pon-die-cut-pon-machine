@@ -1,0 +1,10 @@
+# File export / cache temporer
+*.stl
+*.3mf
+*.off
+*.amf
+*.csg
+*.bak
+*~
+.DS_Store
+Thumbs.db
